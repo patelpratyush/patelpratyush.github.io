@@ -122,12 +122,13 @@ export function Hero() {
 
       <section className="wrap pb-14 pt-8 sm:pb-20 sm:pt-12">
         <h1 className={`display transition-colors duration-500 ${consistent ? "text-text" : "text-coral"} text-[clamp(2rem,4.6vw,3.75rem)]`}>
-          I build software that checks other software.
+          I like to make software to change software.
         </h1>
         <p className="mt-6 max-w-[58ch] text-lg leading-relaxed">
-          Permissions, patient data, distributed databases: I write the engines that
-          prove they behave. I&apos;m a forward deployed engineer at Tata Consultancy
-          Services in New Jersey.
+          Hi, I&apos;m Pratyush. I&apos;m a forward deployed engineer at Tata Consultancy
+          Services, and I did my bachelor&apos;s and master&apos;s in computer science at
+          Stevens. On the side I built an F1 stats site and a tool that breaks databases
+          to see what goes wrong.
         </p>
 
         <div className="mt-10 rounded-[1.75rem] bg-white/[0.07] p-5 sm:mt-12 sm:p-8">

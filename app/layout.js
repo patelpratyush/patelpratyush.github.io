@@ -6,7 +6,7 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.patelpratyush.com";
 const title = "Pratyush Patel, software engineer";
 const description =
-  "I build software that checks other software: authorization engines, data validation, and distributed systems testing.";
+  "Pratyush Patel is a forward deployed engineer at Tata Consultancy Services. Projects, experience and contact.";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
