@@ -1,7 +1,12 @@
 import { ImageResponse } from "next/og";
 
+export const alt = "Pratyush Patel. I build software that checks other software.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const bar = (color, left, width) => (
+  <div style={{ display: "flex", height: 48, width, marginLeft: left, borderRadius: 24, background: color }} />
+);
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -12,46 +17,19 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          background: "#1a1815",
-          borderTop: "6px solid #e8a03c",
+          justifyContent: "space-between",
+          padding: 72,
+          background: "#0C211D",
+          color: "#A9DFC4",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            fontFamily: "monospace",
-            fontSize: 24,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-            color: "#e8a03c",
-          }}
-        >
-          Software Engineer
+        <div style={{ display: "flex", fontSize: 34 }}>Pratyush Patel</div>
+        <div style={{ display: "flex", fontSize: 84, lineHeight: 1.05, letterSpacing: -3, maxWidth: 950 }}>
+          I build software that checks other software.
         </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 24,
-            fontSize: 72,
-            fontStyle: "italic",
-            color: "#f2efe9",
-            maxWidth: 900,
-          }}
-        >
-          Pratyush Patel
-        </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 20,
-            fontSize: 28,
-            color: "#9c968a",
-            maxWidth: 820,
-          }}
-        >
-          Backend systems, applied ML, and cloud infrastructure.
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {bar("#F6B73C", 0, 380)}
+          {bar("#9DB2FF", 300, 460)}
         </div>
       </div>
     ),
