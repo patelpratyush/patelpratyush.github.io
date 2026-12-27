@@ -19,8 +19,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#0C211D",
-          color: "#A9DFC4",
+          background: "#11121B",
+          color: "#EEEFF7",
         }}
       >
         <div style={{ display: "flex", fontSize: 34 }}>Pratyush Patel</div>

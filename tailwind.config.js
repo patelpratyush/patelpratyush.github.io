@@ -4,11 +4,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ink: "#0C211D",
-        surface: "#14312B",
+        ink: "#11121B",
+        surface: "#1B1D2B",
         fault: "#4F1712",
-        text: "#E4F1EA",
-        mint: "#A9DFC4",
+        text: "#D8DAE6",
         marigold: "#F6B73C",
         cornflower: "#9DB2FF",
         coral: "#FF9B85",

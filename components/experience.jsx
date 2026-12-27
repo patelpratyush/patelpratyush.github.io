@@ -16,10 +16,10 @@ export async function Experience() {
   for (let y = Math.ceil(AXIS_START); y < axisEnd; y++) years.push(y);
 
   return (
-    <section id="experience" className="bg-surface py-20 sm:py-28">
+    <section id="experience" className="bg-surface py-16 sm:py-20">
       <div className="wrap">
-        <h2 className="display text-4xl sm:text-6xl">Experience</h2>
-        <ol className="mt-12 flex flex-col gap-14 sm:mt-16 sm:gap-20">
+        <h2 className="display text-3xl sm:text-4xl">Experience</h2>
+        <ol className="mt-12 flex flex-col gap-12 sm:gap-14">
           {jobs.map((job) => {
             const start = position(toYears(job.date));
             const end = position(job.end ? toYears(job.end) : now);
@@ -33,7 +33,7 @@ export async function Experience() {
                       </span>
                     ))}
                   </div>
-                  <div className="relative h-6 rounded-full bg-white/10">
+                  <div className="relative h-3 rounded-full bg-white/10">
                     <span
                       className={`absolute inset-y-0 min-w-6 rounded-full ${job.end ? "bg-cornflower" : "bg-marigold"}`}
                       style={{ left: `min(${start}%, 100% - 1.5rem)`, width: `${end - start}%` }}
@@ -42,8 +42,8 @@ export async function Experience() {
                 </div>
                 <div className="mt-6 grid gap-x-12 gap-y-4 lg:grid-cols-[2fr_3fr]">
                   <div>
-                    <h3 className="text-2xl font-bold">{job.title}</h3>
-                    <p className="mt-1 text-lg">{job.company}</p>
+                    <h3 className="text-xl font-bold">{job.title}</h3>
+                    <p className="mt-1">{job.company}</p>
                     <p className="mt-1">{job.range}, {job.location}</p>
                   </div>
                   {job.highlights.length > 0 && (
