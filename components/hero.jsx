@@ -68,7 +68,7 @@ function Operation({ op, order, point, onMove }) {
           e.preventDefault();
           onMove(op.id, op.start + step[e.key]);
         }}
-        className={`absolute inset-y-1.5 flex cursor-grab touch-pan-y select-none items-center justify-center rounded-full text-base font-semibold text-ink active:cursor-grabbing sm:text-lg ${
+        className={`absolute inset-y-1.5 flex cursor-grab touch-pan-y select-none items-center justify-center rounded-full text-base font-semibold text-ink active:cursor-grabbing ${
           op.type === "set" ? "bg-marigold" : "bg-cornflower"
         } ${dragging ? "" : "transition-[left] duration-500"}`}
         style={{ left: `${op.start}%`, width: `${op.end - op.start}%` }}
@@ -121,10 +121,10 @@ export function Hero() {
       </header>
 
       <section className="wrap pb-14 pt-8 sm:pb-20 sm:pt-12">
-        <h1 className={`display transition-colors duration-500 ${consistent ? "text-mint" : "text-coral"} text-[clamp(2.3rem,6.2vw,5.25rem)]`}>
+        <h1 className={`display transition-colors duration-500 ${consistent ? "text-text" : "text-coral"} text-[clamp(2rem,4.6vw,3.75rem)]`}>
           I build software that checks other software.
         </h1>
-        <p className="mt-6 max-w-[58ch] text-lg leading-relaxed sm:text-xl">
+        <p className="mt-6 max-w-[58ch] text-lg leading-relaxed">
           Permissions, patient data, distributed databases: I write the engines that
           prove they behave. I&apos;m a forward deployed engineer at Tata Consultancy
           Services in New Jersey.
@@ -151,7 +151,7 @@ export function Hero() {
                 <span className="block text-sm font-semibold sm:w-24 sm:text-base">
                   Client {client}
                 </span>
-                <div className="relative mt-1 h-14 flex-1 rounded-full bg-white/10 sm:mt-0 sm:h-16">
+                <div className="relative mt-1 h-14 flex-1 rounded-full bg-white/10 sm:mt-0 sm:h-14">
                   {ops
                     .filter((op) => op.client === client)
                     .map((op) => (
@@ -168,7 +168,7 @@ export function Hero() {
             ))}
           </div>
 
-          <p aria-live="polite" className="mt-6 text-lg sm:pl-24">
+          <p aria-live="polite" className="mt-6 sm:pl-24">
             <strong>{consistent ? "Consistent." : "Inconsistent."}</strong>{" "}
             {consistent
               ? "The numbers show one order that explains every result."

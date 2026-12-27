@@ -10,12 +10,11 @@ export const projects = [
     tech: "Go, Spring Boot, PostgreSQL, Next.js",
     repo: "https://github.com/patelpratyush/Counterseal",
     image: {
-      src: "/projects/counterseal.png",
-      width: 1130,
-      height: 592,
+      src: "/projects/counterseal-map.png",
+      width: 788,
+      height: 510,
       alt: "Counterseal's authority map: two agent handoffs allowed, one delegation denied",
     },
-    panel: "bg-[#1C2959]",
     accent: "text-cornflower",
   },
   {
@@ -30,12 +29,11 @@ export const projects = [
     repo: "https://github.com/patelpratyush/F1-Insight-Hub",
     live: "https://f1-insight-hub.vercel.app",
     image: {
-      src: "/projects/f1-insight-hub.png",
-      width: 1440,
-      height: 660,
+      src: "/projects/f1-standings.png",
+      width: 1216,
+      height: 532,
       alt: "F1 Insight Hub home page with the 2026 champion and final drivers' standings",
     },
-    panel: "bg-[#48310A]",
     accent: "text-marigold",
   },
   {
@@ -48,7 +46,6 @@ export const projects = [
     ],
     tech: "Go, Docker, etcd, NATS JetStream",
     repo: "https://github.com/patelpratyush/faultline",
-    panel: "bg-fault",
     accent: "text-coral",
   },
 ];
