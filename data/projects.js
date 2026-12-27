@@ -1,56 +1,62 @@
-export const featuredProjects = [
+export const projects = [
   {
-    slug: "resumesharp",
-    title: "ResumeSharp",
-    description:
-      "Full-stack AI SaaS with a TypeScript/Next.js frontend and FastAPI backend, delivering real-time resume analysis via GraphQL and OpenAI APIs. Tiered subscription billing, JWT authentication, and role-based access control using Stripe and PostgreSQL-backed user management.",
-    tech: ["React", "Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Stripe", "OpenAI"],
-    href: "https://github.com/patelpratyush/ResumeSharp",
-    cover: "/projects/resumesharp.gif",
+    slug: "counterseal",
+    title: "Counterseal",
+    summary: "Stops AI agents from handing each other more permission than they were given.",
+    details: [
+      "A Go authorization engine uses Ed25519-signed delegation envelopes and policy checks to block agents from expanding inherited permissions, extending resource access, or weakening approval requirements.",
+      "A PostgreSQL-backed control API, MCP tool gateway, and Java/Spring Boot workflow feed a Next.js dashboard for authorizing tool calls, collecting operator approvals, and recording audit events.",
+    ],
+    tech: "Go, Spring Boot, PostgreSQL, Next.js",
+    repo: "https://github.com/patelpratyush/Counterseal",
+    image: {
+      src: "/projects/counterseal.png",
+      width: 1130,
+      height: 592,
+      alt: "Counterseal's authority map: two agent handoffs allowed, one delegation denied",
+    },
+    panel: "bg-[#1C2959]",
+    accent: "text-cornflower",
   },
   {
     slug: "f1-insight-hub",
     title: "F1 Insight Hub",
-    description:
-      "Real-time analytics platform ingesting 50+ live data feeds with sub-200ms API response times and 99.9% uptime via Docker-containerized microservices. XGBoost ensemble models trained and deployed across 718 races to predict race outcomes, surfacing live strategy insights through a TypeScript dashboard.",
-    tech: ["React", "TypeScript", "FastAPI", "Python", "XGBoost", "Docker"],
-    href: "https://github.com/patelpratyush/F1-Insight-Hub",
-    cover: "/projects/f1-insight-hub.gif",
+    summary: "Live race data, plus a simulator that predicts who finishes where.",
+    details: [
+      "A FastAPI backend and async workers ingest race results, telemetry, and weather, and stream session timing to a Next.js dashboard over Server-Sent Events.",
+      "An Elo-style driver and team rating model drives a NumPy-vectorized Monte Carlo race simulator. Backtested on 275 races, its predicted order had a 0.80 average rank correlation with the real one.",
+    ],
+    tech: "Python, FastAPI, Next.js, TypeScript, PostgreSQL, Redis",
+    repo: "https://github.com/patelpratyush/F1-Insight-Hub",
+    live: "https://f1-insight-hub.vercel.app",
+    image: {
+      src: "/projects/f1-insight-hub.png",
+      width: 1440,
+      height: 660,
+      alt: "F1 Insight Hub home page with the 2026 champion and final drivers' standings",
+    },
+    panel: "bg-[#48310A]",
+    accent: "text-marigold",
   },
   {
-    slug: "ai-portfolio-optimizer",
-    title: "AI-Powered Portfolio Optimizer",
-    description:
-      "Investment platform processing 10M+ stock datapoints daily, forecasting asset returns with 78% accuracy. 12+ predictive models (XGBoost, LSTM, Prophet) across 25+ technical indicators, <100ms latency, scaled to 1K+ concurrent users.",
-    tech: ["React", "TypeScript", "Python", "Flask", "LSTM", "Prophet"],
-    href: "https://github.com/patelpratyush/AI-Powered-Portfolio-Optimizer",
-    cover: "/projects/ai-portfolio-optimizer.gif",
+    slug: "faultline",
+    title: "Faultline",
+    summary: "Breaks database clusters on purpose, then checks whether they told the truth.",
+    details: [
+      "A Go fault-injection harness and Wing–Gong linearizability checker test 3-node etcd and NATS clusters under partitions, node kills, and packet loss.",
+      "Validated on 100 distinct seeded runs across 35K+ operations. The checker at the top of this page is a small version of the same idea.",
+    ],
+    tech: "Go, Docker, etcd, NATS JetStream",
+    repo: "https://github.com/patelpratyush/faultline",
+    panel: "bg-fault",
+    accent: "text-coral",
   },
-  {
-    slug: "professai",
-    title: "ProfessAI",
-    description:
-      "RAG-based assistant providing personalized professor recommendations, increasing user retention by 30%. Real-time chat interface backed by Google Generative AI and Pinecone vector search, cutting retrieval time by 50%.",
-    tech: ["Next.js", "Gemini", "Pinecone", "React"],
-    href: "https://github.com/patelpratyush/Rate-My-Prof/",
-    cover: "/projects/professai.gif",
-  },
-  {
-    slug: "flashgenie",
-    title: "FlashGenie",
-    description:
-      "AI-powered flashcard app onboarding 100+ users, $1K revenue via Stripe. Clerk auth, Firebase backend, social-driven growth strategy raising engagement 50%.",
-    tech: ["Next.js", "Clerk", "Stripe", "OpenAI", "Firebase"],
-    href: "https://github.com/patelpratyush/AI-Flashcards",
-    cover: "/projects/flashgenie.gif",
-  },
-  {
-    slug: "financeer",
-    title: "Financeer",
-    description:
-      "Full-stack financial analysis dashboard with dynamic visualizations. React/TypeScript frontend, Express.js + MongoDB backend.",
-    tech: ["React", "TypeScript", "Redux Toolkit", "Express.js", "MongoDB"],
-    href: "https://github.com/patelpratyush/Financeer/tree/main",
-    cover: "/projects/financeer.gif",
-  },
+];
+
+export const earlierProjects = [
+  { title: "ResumeSharp", summary: "AI resume analysis", href: "https://github.com/patelpratyush/ResumeSharp" },
+  { title: "Portfolio Optimizer", summary: "Asset return forecasting", href: "https://github.com/patelpratyush/AI-Powered-Portfolio-Optimizer" },
+  { title: "ProfessAI", summary: "Professor recommendations with RAG", href: "https://github.com/patelpratyush/Rate-My-Prof" },
+  { title: "FlashGenie", summary: "AI flashcards", href: "https://github.com/patelpratyush/AI-Flashcards" },
+  { title: "Financeer", summary: "Financial analysis dashboard", href: "https://github.com/patelpratyush/Financeer" },
 ];

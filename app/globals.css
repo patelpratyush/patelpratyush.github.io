@@ -2,48 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #1a1815;
-  --foreground: #f2efe9;
-  --card: #211f1a;
-  --card-foreground: #f2efe9;
-  --popover: #211f1a;
-  --popover-foreground: #f2efe9;
-  --primary: #e8a03c;
-  --primary-foreground: #1a1204;
-  --secondary: #211f1a;
-  --secondary-foreground: #f2efe9;
-  --muted: #211f1a;
-  --muted-foreground: #9c968a;
-  --accent: #2a2822;
-  --accent-foreground: #f2efe9;
-  --destructive: #e5484d;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.1);
-  --ring: #e8a03c;
-  --radius: 0.5rem;
-}
-
-.font-serif-display {
-  font-family: var(--font-serif);
-}
-
-.font-mono-label {
-  font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 @layer base {
-  * {
-    @apply border-border;
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-sans);
+    @apply bg-ink font-sans text-text antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    * {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
+  }
+  .display {
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .link {
+    @apply underline decoration-2 underline-offset-4 hover:decoration-4;
   }
 }
