@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Pratyush Patel. I like to make software to change software.";
+export const alt = "Hi, I am Pratyush. Software engineer.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,9 +23,9 @@ export default function OpengraphImage() {
           color: "#EEEFF7",
         }}
       >
-        <div style={{ display: "flex", fontSize: 34 }}>Pratyush Patel</div>
+        <div style={{ display: "flex", fontSize: 34 }}>Software engineer</div>
         <div style={{ display: "flex", fontSize: 84, lineHeight: 1.05, letterSpacing: -3, maxWidth: 950 }}>
-          I like to make software to change software.
+          Hi, I am Pratyush.
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           {bar("#F6B73C", 0, 380)}
