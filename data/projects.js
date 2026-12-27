@@ -2,10 +2,10 @@ export const projects = [
   {
     slug: "counterseal",
     title: "Counterseal",
-    summary: "Stops AI agents from handing each other more permission than they were given.",
+    summary: "Keeps AI agents from giving each other more access than they have.",
     details: [
-      "A Go authorization engine uses Ed25519-signed delegation envelopes and policy checks to block agents from expanding inherited permissions, extending resource access, or weakening approval requirements.",
-      "A PostgreSQL-backed control API, MCP tool gateway, and Java/Spring Boot workflow feed a Next.js dashboard for authorizing tool calls, collecting operator approvals, and recording audit events.",
+      "When one AI agent hands work to another, the second one shouldn't end up with more access than the first. I wrote a Go engine that signs every handoff with Ed25519 and blocks it if it adds permissions, reaches new resources, or loosens the approval rules.",
+      "Around that there's an API on PostgreSQL, a gateway for MCP tools, a Spring Boot workflow, and a Next.js dashboard where a person can approve tool calls and look back at what happened.",
     ],
     tech: "Go, Spring Boot, PostgreSQL, Next.js",
     repo: "https://github.com/patelpratyush/Counterseal",
@@ -20,10 +20,10 @@ export const projects = [
   {
     slug: "f1-insight-hub",
     title: "F1 Insight Hub",
-    summary: "Live race data, plus a simulator that predicts who finishes where.",
+    summary: "An F1 stats site that also tries to predict races.",
     details: [
-      "A FastAPI backend and async workers ingest race results, telemetry, and weather, and stream session timing to a Next.js dashboard over Server-Sent Events.",
-      "An Elo-style driver and team rating model drives a NumPy-vectorized Monte Carlo race simulator. Backtested on 275 races, its predicted order had a 0.80 average rank correlation with the real one.",
+      "FastAPI and some background workers pull in race results, telemetry, and weather. Session timing streams to the Next.js site over Server-Sent Events.",
+      "For predictions, I give drivers and teams an Elo-style rating, like in chess, then simulate the race over and over with NumPy. I tested it on 275 past races, and the predicted order had a 0.80 average rank correlation with the real one.",
     ],
     tech: "Python, FastAPI, Next.js, TypeScript, PostgreSQL, Redis",
     repo: "https://github.com/patelpratyush/F1-Insight-Hub",
@@ -39,10 +39,10 @@ export const projects = [
   {
     slug: "faultline",
     title: "Faultline",
-    summary: "Breaks database clusters on purpose, then checks whether they told the truth.",
+    summary: "Breaks databases on purpose to see if they still give the right answers.",
     details: [
-      "A Go fault-injection harness and Wing–Gong linearizability checker test 3-node etcd and NATS clusters under partitions, node kills, and packet loss.",
-      "Validated on 100 distinct seeded runs across 35K+ operations. The checker at the top of this page is a small version of the same idea.",
+      "It's written in Go. It runs 3-node etcd and NATS clusters, cuts the network, kills nodes, and drops packets, then uses a Wing–Gong linearizability checker to see if the answers still add up.",
+      "I've run it with 100 different seeds, 35K+ operations in total. The demo at the top of this page is a tiny version of it.",
     ],
     tech: "Go, Docker, etcd, NATS JetStream",
     repo: "https://github.com/patelpratyush/faultline",
