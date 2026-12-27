@@ -122,10 +122,10 @@ export function Hero() {
 
       <section className="wrap pb-14 pt-8 sm:pb-20 sm:pt-12">
         <h1 className={`display transition-colors duration-500 ${consistent ? "text-text" : "text-coral"} text-[clamp(2rem,4.6vw,3.75rem)]`}>
-          I like to make software to change software.
+          Hi, I am Pratyush.
         </h1>
         <p className="mt-6 max-w-[58ch] text-lg leading-relaxed">
-          Hi, I&apos;m Pratyush. I&apos;m a forward deployed engineer at Tata Consultancy
+          I&apos;m a forward deployed engineer at Tata Consultancy
           Services, and I did my bachelor&apos;s and master&apos;s in computer science at
           Stevens. On the side I built an F1 stats site and a tool that breaks databases
           to see what goes wrong.
