@@ -15,6 +15,10 @@ const INITIAL = [
 
 const STALE_START = 72;
 
+// The history plays back in time order on load. Fixed per bar, because changing
+// the delay of a finished animation while dragging would restart it.
+const INTRO_DELAY = Object.fromEntries(INITIAL.map((op) => [op.id, 150 + op.start * 10]));
+
 function moveOp(ops, id, wantedStart) {
   const op = ops.find((o) => o.id === id);
   const length = op.end - op.start;
@@ -68,24 +72,29 @@ function Operation({ op, order, point, onMove }) {
           e.preventDefault();
           onMove(op.id, op.start + step[e.key]);
         }}
-        className={`absolute inset-y-1.5 flex cursor-grab touch-pan-y select-none items-center justify-center rounded-full text-base font-semibold text-ink active:cursor-grabbing ${
+        className={`absolute inset-y-1.5 flex cursor-grab touch-pan-y select-none items-center justify-center rounded-full text-base font-semibold text-ink bar draw active:cursor-grabbing ${
           op.type === "set" ? "bg-marigold" : "bg-cornflower"
-        } ${dragging ? "" : "transition-[left] duration-500"}`}
-        style={{ left: `${op.start}%`, width: `${op.end - op.start}%` }}
+        } ${dragging ? "bar-lifted" : ""}`}
+        style={{
+          left: `${op.start}%`,
+          width: `${op.end - op.start}%`,
+          animationDelay: `${INTRO_DELAY[op.id]}ms`,
+        }}
       >
         {label}
       </div>
-      {order > 0 && (
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute -bottom-1.5 z-10 flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full bg-text text-xs font-bold text-ink ${
-            dragging ? "" : "transition-[left] duration-500"
-          }`}
-          style={{ left: `clamp(12px, ${point}%, calc(100% - 12px))` }}
-        >
-          {order}
-        </span>
-      )}
+      <span
+        aria-hidden="true"
+        className={`marker pointer-events-none absolute -bottom-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-text text-xs font-bold text-ink ${
+          dragging ? "marker-dragging" : ""
+        } ${order ? "" : "marker-hidden"}`}
+        style={{
+          left: `clamp(0px, ${point ?? op.start}% - 12px, 100% - 24px)`,
+          animationDelay: `${INTRO_DELAY[op.id] + 450}ms`,
+        }}
+      >
+        {order}
+      </span>
     </>
   );
 }
@@ -105,7 +114,7 @@ export function Hero() {
 
   return (
     <div
-      className={`transition-colors duration-500 motion-reduce:transition-none ${
+      className={`relative isolate overflow-hidden transition-colors duration-500 motion-reduce:transition-none ${
         consistent ? "bg-ink" : "bg-fault"
       }`}
     >
@@ -131,7 +140,11 @@ export function Hero() {
           to see what goes wrong.
         </p>
 
-        <div className="mt-10 rounded-[1.75rem] bg-white/[0.07] p-5 sm:mt-12 sm:p-8">
+        <div className="raised relative mt-10 rounded-[1.75rem] p-5 sm:mt-12 sm:p-8">
+          <div
+            aria-hidden="true"
+            className={`glow transition-colors duration-500 ${consistent ? "bg-cornflower" : "bg-coral"}`}
+          />
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
             <p className="max-w-[62ch] leading-relaxed">
               Three clients share one stored value. Drag a bar to change when it
@@ -152,7 +165,7 @@ export function Hero() {
                 <span className="block text-sm font-semibold sm:w-24 sm:text-base">
                   Client {client}
                 </span>
-                <div className="relative mt-1 h-14 flex-1 rounded-full bg-white/10 sm:mt-0 sm:h-14">
+                <div className="relative mt-1 h-14 flex-1 groove rounded-full sm:mt-0">
                   {ops
                     .filter((op) => op.client === client)
                     .map((op) => (

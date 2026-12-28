@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  }
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
@@ -19,6 +23,7 @@
       scroll-behavior: auto;
     }
     * {
+      animation: none !important;
       transition-duration: 0.01ms !important;
     }
   }
@@ -37,5 +42,117 @@
   }
   .link {
     @apply underline decoration-2 underline-offset-4 hover:decoration-4;
+  }
+}
+
+@layer components {
+  /* Depth: everything is lit from above. */
+  .raised {
+    background: linear-gradient(rgb(170 180 255 / 0.13), rgb(170 180 255 / 0.06));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 2px 4px rgb(0 0 0 / 0.3),
+      0 28px 56px -16px rgb(0 0 0 / 0.65);
+  }
+  .groove {
+    background: rgb(0 0 0 / 0.28);
+    box-shadow:
+      inset 0 2px 5px rgb(0 0 0 / 0.45),
+      0 1px 0 rgb(255 255 255 / 0.07);
+  }
+  .bar {
+    background-image: linear-gradient(rgb(255 255 255 / 0.28), transparent 55%, rgb(0 0 0 / 0.1));
+    box-shadow: 0 3px 8px rgb(0 0 0 / 0.4);
+    transition:
+      left 500ms var(--ease-in-out),
+      transform 160ms var(--ease-out),
+      box-shadow 160ms var(--ease-out);
+  }
+  .bar-lifted {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 24px rgb(0 0 0 / 0.55);
+    transition-property: transform, box-shadow;
+  }
+  .glow {
+    position: absolute;
+    inset: -45% -15% -3rem;
+    z-index: -1;
+    opacity: 0.2;
+    pointer-events: none;
+    mask-image: radial-gradient(closest-side, black, transparent);
+    -webkit-mask-image: radial-gradient(closest-side, black, transparent);
+  }
+  .marker {
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.5);
+    animation: pop 250ms var(--ease-out) backwards;
+    transition:
+      left 500ms var(--ease-in-out),
+      opacity 160ms ease,
+      transform 160ms var(--ease-out);
+  }
+  .marker-dragging {
+    transition-property: opacity, transform;
+  }
+  .marker-hidden {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  .screenshot {
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 24px 48px -12px rgb(0 0 0 / 0.7);
+  }
+
+  /* Clipping keeps the round ends and the label undistorted, unlike scaleX. */
+  .draw {
+    animation: draw 700ms var(--ease-out) backwards;
+  }
+
+  @media (min-width: 1024px) {
+    .screenshot {
+      transform: perspective(1200px) rotateY(-9deg) rotateX(3deg);
+      transition: transform 400ms var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .screenshot:hover {
+        transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+      }
+    }
+  }
+
+  /* Browsers without scroll timelines show the finished state. */
+  @supports (animation-timeline: view()) {
+    .draw-on-scroll {
+      animation: draw linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    @media (min-width: 1024px) {
+      .swing {
+        animation: swing linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% cover 50%;
+      }
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-20px 100% -20px -20px round 42px);
+  }
+  to {
+    clip-path: inset(-20px -20px -20px -20px round 42px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes swing {
+  from {
+    transform: perspective(1200px) translateY(40px) rotateY(-24deg) rotateX(10deg);
   }
 }

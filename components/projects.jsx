@@ -26,7 +26,7 @@ export function Projects() {
           return (
             <article
               key={project.slug}
-              className="grid gap-x-12 gap-y-6 rounded-3xl bg-surface p-6 sm:p-9 lg:grid-cols-2"
+              className="grid gap-x-12 gap-y-6 raised rounded-3xl p-6 sm:p-9 lg:grid-cols-2"
             >
               <div>
                 <h3 className={`display text-2xl sm:text-3xl ${project.accent}`}>{project.title}</h3>
@@ -36,12 +36,14 @@ export function Projects() {
                 {project.image && details}
               </div>
               {project.image ? (
-                <Image
-                  {...project.image}
-                  alt={project.image.alt}
-                  sizes="(min-width: 1024px) 530px, 88vw"
-                  className="h-auto w-full self-center rounded-xl brightness-[0.85]"
-                />
+                <div className="swing self-center">
+                  <Image
+                    {...project.image}
+                    alt={project.image.alt}
+                    sizes="(min-width: 1024px) 530px, 88vw"
+                    className="screenshot h-auto w-full rounded-xl brightness-[0.85]"
+                  />
+                </div>
               ) : (
                 details
               )}
