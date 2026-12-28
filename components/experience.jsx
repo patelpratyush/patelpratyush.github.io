@@ -33,9 +33,9 @@ export async function Experience() {
                       </span>
                     ))}
                   </div>
-                  <div className="relative h-3 rounded-full bg-white/10">
+                  <div className="groove relative h-3 rounded-full">
                     <span
-                      className={`absolute inset-y-0 min-w-6 rounded-full ${job.end ? "bg-cornflower" : "bg-marigold"}`}
+                      className={`bar draw-on-scroll absolute inset-y-0 min-w-6 rounded-full ${job.end ? "bg-cornflower" : "bg-marigold"}`}
                       style={{ left: `min(${start}%, 100% - 1.5rem)`, width: `${end - start}%` }}
                     />
                   </div>
