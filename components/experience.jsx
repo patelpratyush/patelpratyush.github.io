@@ -1,63 +1,60 @@
 import { getJobs } from "@/lib/content";
 
-const AXIS_START = 2024.5;
-
-function toYears(date) {
+// Months since year 0, so lengths on the timeline are to scale.
+function toMonths(date) {
   const d = new Date(date);
-  return d.getUTCFullYear() + (d.getUTCMonth() + (d.getUTCDate() - 1) / 31) / 12;
+  return d.getUTCFullYear() * 12 + d.getUTCMonth() + (d.getUTCDate() - 1) / 31;
 }
 
 export async function Experience() {
   const jobs = await getJobs();
-  const now = toYears(Date.now());
-  const axisEnd = Math.floor(now) + 1;
-  const position = (year) => ((year - AXIS_START) / (axisEnd - AXIS_START)) * 100;
+  const now = toMonths(Date.now());
+  const first = Math.min(...jobs.map((job) => toMonths(job.date)));
   const years = [];
-  for (let y = Math.ceil(AXIS_START); y < axisEnd; y++) years.push(y);
+  for (let y = Math.floor(now / 12); y * 12 > first; y--) years.push(y);
 
   return (
-    <section id="experience" className="bg-surface py-16 sm:py-20">
-      <div className="wrap">
-        <h2 className="display text-3xl sm:text-4xl">Experience</h2>
-        <ol className="mt-12 flex flex-col gap-12 sm:gap-14">
-          {jobs.map((job) => {
-            const start = position(toYears(job.date));
-            const end = position(job.end ? toYears(job.end) : now);
-            return (
-              <li key={job.slug}>
-                <div aria-hidden="true">
-                  <div className="relative h-6 text-sm">
-                    {years.map((year) => (
-                      <span key={year} className="absolute" style={{ left: `${position(year)}%` }}>
-                        {year}
-                      </span>
-                    ))}
+    <section id="experience">
+      <div className="wrap pb-20 pt-10 sm:pb-28">
+        <h2 className="project-title">Experience</h2>
+        <div className="timeline mt-10 lg:mt-4" style={{ "--total": now - first }}>
+          <span className="timeline-cord" aria-hidden="true" />
+          {years.map((year) => (
+            <span key={year} className="year" style={{ "--from": now - year * 12 }} aria-hidden="true">
+              {year}
+            </span>
+          ))}
+          <ol>
+            {jobs.map((job) => {
+              const start = toMonths(job.date);
+              const end = job.end ? toMonths(job.end) : now;
+              return (
+                <li
+                  key={job.slug}
+                  className="job"
+                  data-current={!job.end || undefined}
+                  style={{ "--from": now - end, "--length": end - start }}
+                >
+                  <span className="job-slab" aria-hidden="true" />
+                  <div className="job-text">
+                    <div>
+                      <h3 className="text-xl font-bold leading-tight">{job.title}</h3>
+                      <p className="mt-1">{job.company}</p>
+                      <p className="mt-1">{job.range}, {job.location}</p>
+                    </div>
+                    {job.highlights.length > 0 && (
+                      <ul className="mt-3 max-w-[62ch] space-y-2 leading-relaxed lg:mt-0">
+                        {job.highlights.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                  <div className="groove relative h-3 rounded-full">
-                    <span
-                      className={`bar draw-on-scroll absolute inset-y-0 min-w-6 rounded-full ${job.end ? "bg-cornflower" : "bg-marigold"}`}
-                      style={{ left: `min(${start}%, 100% - 1.5rem)`, width: `${end - start}%` }}
-                    />
-                  </div>
-                </div>
-                <div className="mt-6 grid gap-x-12 gap-y-4 lg:grid-cols-[2fr_3fr]">
-                  <div>
-                    <h3 className="text-xl font-bold">{job.title}</h3>
-                    <p className="mt-1">{job.company}</p>
-                    <p className="mt-1">{job.range}, {job.location}</p>
-                  </div>
-                  {job.highlights.length > 0 && (
-                    <ul className="flex max-w-[70ch] list-disc flex-col gap-3 pl-5 leading-relaxed">
-                      {job.highlights.map((line) => (
-                        <li key={line}>{line}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   );

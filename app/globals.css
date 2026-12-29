@@ -4,15 +4,19 @@
 
 @layer base {
   :root {
+    --ground: #c9d1ce;
+    --raised: #dde3e0;
+    --pine: #14201d;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   }
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-ink font-sans text-text antialiased;
+    @apply font-sans antialiased;
+    background: var(--ground);
+    color: var(--pine);
   }
   :focus-visible {
     outline: 3px solid currentColor;
@@ -33,126 +37,918 @@
   .wrap {
     @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
   }
-  .display {
-    font-stretch: 125%;
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
   .link {
     @apply underline decoration-2 underline-offset-4 hover:decoration-4;
   }
 }
 
-@layer components {
-  /* Depth: everything is lit from above. */
-  .raised {
-    background: linear-gradient(rgb(170 180 255 / 0.13), rgb(170 180 255 / 0.06));
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.12),
-      0 2px 4px rgb(0 0 0 / 0.3),
-      0 28px 56px -16px rgb(0 0 0 / 0.65);
+/* The checker: a table seen from above its front edge, lit from the upper left. */
+.headline {
+  margin: 0.26em 0 0 -0.04em;
+  font-size: clamp(2.55rem, 6.7vw, 6.6rem);
+  font-stretch: 125%;
+  font-weight: 850;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  min-height: 2.85em; /* three lines, so the web font arriving moves nothing */
+}
+.hero-intro {
+  max-width: 62ch;
+  margin-top: 1.4rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.stage {
+  --tilt: 44deg;
+  --thick: 42px;
+  --cord: 6.5px;
+  --row: 104px;
+  --lane: 74px;
+  --side: 132px;
+  --end: 34px;
+  --table: calc(var(--row) * 3 + 64px);
+  position: relative;
+  height: calc(var(--table) * 0.93);
+  max-width: 1240px;
+  margin: 0.5rem auto 0;
+  perspective: 1500px;
+}
+.tabletop {
+  position: absolute;
+  inset: calc(50% - var(--table) / 2) 32px auto;
+  height: var(--table);
+  padding: 16px var(--end) 0 var(--side);
+  transform: rotateX(var(--tilt));
+  transform-style: preserve-3d;
+  background: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
+  box-shadow: 26px 34px 50px rgb(20 32 29 / 0.3);
+}
+.tabletop-edge {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 26px;
+  background: linear-gradient(#a9b4b0, #929e99);
+  transform: rotateX(-90deg);
+  transform-origin: top;
+}
+.lanes,
+.lane-row,
+.lane {
+  transform-style: preserve-3d;
+}
+.lanes {
+  position: relative;
+}
+.lane-row {
+  display: flex;
+  align-items: center;
+  height: var(--row);
+}
+.lane {
+  position: relative;
+  width: 100%;
+  height: var(--lane);
+  background: #bec8c4;
+  box-shadow:
+    inset 5px 6px 9px rgb(20 32 29 / 0.28),
+    inset -1px -1px 0 rgb(255 255 255 / 0.7);
+}
+.lane-name {
+  position: absolute;
+  left: calc(26px - var(--side));
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+.time-label {
+  position: absolute;
+  bottom: 9px;
+  left: var(--side);
+  font-size: 1.1rem;
+}
+.time-label-end {
+  right: var(--end);
+  left: auto;
+}
+
+.block-3d {
+  position: absolute;
+  inset-block: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.block-3d:active {
+  cursor: grabbing;
+}
+.block-3d:focus-visible {
+  outline: none;
+}
+.block-3d:focus-visible .block-top {
+  outline: 4px solid var(--pine);
+  outline-offset: 3px;
+}
+.block-3d > span {
+  position: absolute;
+}
+.block-3d[data-type="set"] {
+  --top: #f2a516;
+  --lit: #ffc65a;
+  --front: #d18b0c;
+  --dark: #bb7a07;
+  --text: #14201d;
+  --face: #14201d;
+}
+.block-3d[data-type="get"] {
+  --top: #2b4bd8;
+  --lit: #6e88f5;
+  --front: #1a319b;
+  --dark: #122373;
+  --text: #fff;
+  --face: #fff;
+}
+.block-top {
+  inset: 0;
+  color: var(--text);
+  background: var(--top);
+  box-shadow:
+    inset 2px 2px 0 var(--lit),
+    inset -1px -1px 0 var(--front);
+  transform: translateZ(var(--thick));
+}
+.block-front {
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  height: var(--thick);
+  padding-left: 14px;
+  color: var(--face);
+  font-size: 1.65rem;
+  font-weight: 750;
+  line-height: 1;
+  background: linear-gradient(var(--front), var(--dark));
+  transform: rotateX(-90deg);
+  transform-origin: bottom;
+}
+.block-left {
+  inset: 0 auto 0 0;
+  width: var(--thick);
+  background: var(--lit);
+  transform: rotateY(-90deg);
+  transform-origin: left;
+}
+.block-right {
+  inset: 0 0 0 auto;
+  width: var(--thick);
+  background: var(--dark);
+  transform: rotateY(90deg);
+  transform-origin: right;
+}
+.block-shadow {
+  inset: 0;
+  background: rgb(20 32 29 / 0.5);
+  filter: blur(7px);
+  transform: translate3d(10px, 8px, 1px);
+}
+/* An impossible read is marked by shape as well as by the text below. */
+.block-3d[data-impossible] .block-front {
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+}
+.block-3d[data-impossible] .block-top::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 2px dashed currentColor;
+}
+
+.cord {
+  position: absolute;
+  top: -70px;
+  left: -70px;
+  width: calc(100% + 140px);
+  height: calc(100% + 140px);
+  pointer-events: none;
+}
+.still-cord {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  transform: translateZ(calc(var(--thick) + 7px));
+}
+.still-cord polyline {
+  fill: none;
+  stroke: #d6322b;
+  stroke-width: 6.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+[data-live] .still-cord {
+  visibility: hidden;
+}
+
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  max-width: 1240px;
+  min-height: 7.5rem;
+  margin: 0.5rem auto 0;
+  padding: 0 2rem 3rem;
+}
+.stage-button {
+  padding: 0.85rem 1.4rem;
+  color: #fff;
+  font-weight: 650;
+  background: var(--pine);
+  transition: transform 140ms var(--ease-out);
+}
+.stage-button:active {
+  transform: scale(0.97);
+}
+
+/* Phones get a full-width table with names above the lanes and bigger targets. */
+@media (max-width: 767px) {
+  .stage {
+    --tilt: 38deg;
+    --thick: 36px;
+    --cord: 5px;
+    --row: 130px;
+    --lane: 76px;
+    --side: 5px;
+    --end: 5px;
+    --table: calc(var(--row) * 3 + 66px);
+    perspective: 1100px;
+    height: calc(var(--table) * 0.95);
   }
-  .groove {
-    background: rgb(0 0 0 / 0.28);
-    box-shadow:
-      inset 0 2px 5px rgb(0 0 0 / 0.45),
-      0 1px 0 rgb(255 255 255 / 0.07);
+  .tabletop {
+    inset-inline: 15px;
+    padding-top: 16px;
   }
-  .bar {
-    background-image: linear-gradient(rgb(255 255 255 / 0.28), transparent 55%, rgb(0 0 0 / 0.1));
-    box-shadow: 0 3px 8px rgb(0 0 0 / 0.4);
-    transition:
-      left 500ms var(--ease-in-out),
-      transform 160ms var(--ease-out),
-      box-shadow 160ms var(--ease-out);
+  .lane-name {
+    bottom: 3px; /* below its lane, where the block behind can't cover it */
+    left: 14px;
+    font-size: 1rem;
+    line-height: 20px;
   }
-  .bar-lifted {
-    transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 14px 24px rgb(0 0 0 / 0.55);
-    transition-property: transform, box-shadow;
+  .lane-row {
+    position: relative;
   }
-  .glow {
+  .time-label {
+    left: 24px;
+    font-size: 1rem;
+  }
+  .time-label-end {
+    right: 24px;
+    left: auto;
+  }
+  .block-front {
+    padding-left: 8px;
+    font-size: 1rem;
+  }
+  .verdict {
+    min-height: 13rem;
+    padding: 0 1.25rem 2.5rem;
+  }
+  .headline {
+    min-height: 3.8em;
+  }
+  .stage-button {
+    width: 100%;
+  }
+}
+
+/* Counterseal: permissions are strands; a handoff can only pass on what arrived. */
+.project-title {
+  margin-left: -0.04em;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-stretch: 125%;
+  font-weight: 820;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.chain {
+  display: grid;
+  margin-top: 2.5rem;
+}
+.agent {
+  height: 272px;
+  min-width: 0;
+  padding: 0 20px;
+  background: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
+  box-shadow:
+    0 12px 0 #98a49f,
+    18px 34px 34px rgb(20 32 29 / 0.26);
+}
+.agent-name {
+  height: 64px;
+  font-size: 1.4rem;
+  font-stretch: 115%;
+  font-weight: 750;
+  line-height: 64px;
+}
+.permission {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  height: 48px;
+}
+label.permission {
+  cursor: pointer;
+}
+.mark {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3px;
+}
+.permission input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--pine);
+}
+/* Refused permissions are marked by shape; the sentence below says why. */
+.permission[data-extra] span {
+  outline: 2px dashed currentColor;
+  outline-offset: 5px;
+}
+.gap {
+  position: relative;
+  z-index: 1;
+}
+.gap svg {
+  display: block;
+  overflow: visible;
+}
+.gap path {
+  fill: none;
+  stroke-linecap: round;
+}
+.strand {
+  stroke: #d6322b;
+  stroke-width: 5px;
+}
+.strand-edge {
+  stroke: #6d1410;
+  stroke-width: 7.5px;
+}
+.strand-shadow {
+  stroke: rgb(20 32 29 / 0.14);
+  stroke-width: 8px;
+  transform: translate(7px, 13px);
+}
+.ring {
+  fill: var(--pine);
+}
+.gap .gap-across {
+  display: none;
+}
+.gap-down {
+  margin-left: calc(100% - 130px);
+  width: 110px;
+  height: 96px;
+}
+@media (min-width: 1024px) {
+  .chain {
+    grid-template-columns: 1fr 150px 1fr 150px 1fr;
+  }
+  .gap .gap-across {
+    display: block;
+    width: 150px;
+    height: 272px;
+  }
+  .gap .gap-down {
+    display: none;
+  }
+}
+
+/* F1: the cord frays into one strand per simulated race. */
+.race {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.driver-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.25rem;
+}
+.driver {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 56px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.driver input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--pine);
+}
+.driver:has(:checked) {
+  font-weight: 750;
+}
+.fray {
+  display: grid;
+  grid-template-columns: 1fr 8.5rem;
+}
+.fray svg {
+  width: 100%;
+  height: 520px;
+  overflow: visible;
+}
+.fray path {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.fray .fibre {
+  stroke: #d6322b;
+  stroke-width: 1.1px;
+}
+.fray .fibre-dark {
+  stroke: #96201a;
+  stroke-width: 0.7px;
+}
+.fray .fibre-shadow {
+  stroke: rgb(20 32 29 / 0.07);
+  stroke-width: 2px;
+  transform: translate(5px, 9px);
+}
+.fray .trunk-edge {
+  stroke: #6d1410;
+  stroke-width: 13px;
+}
+.fray .trunk {
+  stroke: #d6322b;
+  stroke-width: 10px;
+}
+.landing {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 40px;
+  padding-left: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.landing[data-real] {
+  font-weight: 800;
+}
+.fray .car {
+  position: absolute;
+  top: 2px;
+  left: 44px;
+  width: 90px;
+  height: 36px;
+  filter: drop-shadow(5px 7px 3px rgb(20 32 29 / 0.3));
+  transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.fray .car path,
+.car circle {
+  stroke: var(--pine);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+.fray .car .car-body {
+  fill: #eef2f0;
+}
+.fray .car .car-tyre {
+  fill: var(--pine);
+}
+.fray .car .car-axle {
+  stroke-width: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fray .car {
+    transition: none;
+  }
+}
+@media (min-width: 1024px) {
+  .race {
+    grid-template-columns: 10rem 1fr;
+    gap: 0;
+  }
+  .driver-list {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+}
+
+/* Faultline: three nodes tied by the network. */
+.cluster {
+  position: relative;
+  max-width: 560px;
+}
+.cluster svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.cluster path {
+  fill: none;
+  stroke-linecap: round;
+}
+.cluster-shadow {
+  stroke: rgb(20 32 29 / 0.14);
+  stroke-width: 12px;
+  transform: translate(9px, 16px);
+}
+.cluster-edge {
+  stroke: #6d1410;
+  stroke-width: 12px;
+}
+.cluster-cord {
+  stroke: #d6322b;
+  stroke-width: 9px;
+}
+.node {
+  position: absolute;
+  width: 29%;
+  min-width: 112px;
+  padding: 14px 8px 16px;
+  text-align: center;
+  background: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
+  box-shadow:
+    0 12px 0 #98a49f,
+    14px 28px 28px rgb(20 32 29 / 0.28);
+  transform: translate(-50%, -50%);
+}
+.node-name {
+  font-size: 1.25rem;
+  font-stretch: 115%;
+  font-weight: 750;
+}
+/* A silent node sits lower and dashed, so it reads without colour. */
+.node[data-silent] {
+  background: #bec8c4;
+  outline: 2px dashed var(--pine);
+  outline-offset: -7px;
+  box-shadow: 0 4px 0 #98a49f;
+}
+.cut-button {
+  position: absolute;
+  min-width: 60px;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 650;
+  background: var(--pine);
+  transform: translate(-50%, -50%);
+  transition: transform 140ms var(--ease-out);
+}
+.stage-button:focus-visible,
+.cut-button:focus-visible {
+  outline-color: var(--pine);
+}
+.cut-button:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* Experience: one cord is the time axis for every job. Phones list the jobs
+   along it; wide screens place them to scale. */
+.timeline {
+  --month: 26px;
+  position: relative;
+  padding-left: 60px;
+}
+.timeline-cord {
+  position: absolute;
+  inset-block: 0;
+  left: 16px;
+  z-index: 1;
+  width: 12px;
+  background: #d6322b;
+  border: solid #6d1410;
+  border-width: 0 2px;
+  border-radius: 5px 5px 0 0;
+  box-shadow: 8px 0 0 rgb(20 32 29 / 0.13);
+}
+/* The same cord carries on to the footer, so these line up with the timeline. */
+.timeline > .timeline-cord {
+  bottom: -5rem;
+}
+.threaded {
+  position: relative;
+  padding-left: 60px;
+}
+.threaded > .timeline-cord {
+  border-radius: 0;
+}
+.knot {
+  position: absolute;
+  top: 0;
+  left: -28px;
+  width: 100px;
+  overflow: visible;
+}
+.knot path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.knot .knot-shadow {
+  stroke: rgb(20 32 29 / 0.13);
+  stroke-width: 10px;
+  transform: translate(8px, 6px);
+}
+.knot .knot-edge {
+  stroke: #6d1410;
+  stroke-width: 12px;
+}
+.knot .knot-cord {
+  stroke: #d6322b;
+  stroke-width: 8px;
+}
+.knot .knot-fray {
+  stroke: #d6322b;
+  stroke-width: 2.5px;
+}
+.job {
+  position: relative;
+  padding-block: 10px;
+}
+.job + .job {
+  margin-top: 28px;
+}
+.job-slab {
+  position: absolute;
+  inset-block: 0;
+  left: -60px;
+  width: 44px;
+  background: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
+  box-shadow:
+    0 6px 0 #98a49f,
+    9px 14px 16px rgb(20 32 29 / 0.26);
+}
+.job-slab::before,
+.job-slab::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  z-index: 2;
+  width: 22px;
+  height: 8px;
+  background: var(--pine);
+  border-radius: 4px;
+}
+.job-slab::before {
+  top: 8px;
+}
+.job-slab::after {
+  bottom: 8px;
+}
+.job[data-current] .job-slab::before {
+  display: none; /* still going, so not tied off */
+}
+.year {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .timeline {
+    height: calc(var(--total) * var(--month) + 130px);
+    padding-left: 0;
+  }
+  .timeline-cord {
+    left: 96px;
+  }
+  .job,
+  .year {
     position: absolute;
-    inset: -45% -15% -3rem;
-    z-index: -1;
-    opacity: 0.2;
-    pointer-events: none;
-    mask-image: radial-gradient(closest-side, black, transparent);
-    -webkit-mask-image: radial-gradient(closest-side, black, transparent);
+    top: calc(var(--from) * var(--month) + 100px);
   }
-  .marker {
-    box-shadow: 0 2px 5px rgb(0 0 0 / 0.5);
-    animation: pop 250ms var(--ease-out) backwards;
-    transition:
-      left 500ms var(--ease-in-out),
-      opacity 160ms ease,
-      transform 160ms var(--ease-out);
+  .job {
+    left: 150px;
+    right: 0;
+    height: calc(var(--length) * var(--month) - 4px);
+    padding-block: 6px;
   }
-  .marker-dragging {
-    transition-property: opacity, transform;
+  .job + .job {
+    margin-top: 0;
   }
-  .marker-hidden {
-    opacity: 0;
-    transform: scale(0.9);
+  .job-text {
+    display: grid;
+    grid-template-columns: 19rem 1fr;
+    gap: 2rem;
   }
-  .screenshot {
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.1),
-      0 24px 48px -12px rgb(0 0 0 / 0.7);
+  .job-slab {
+    left: -70px;
   }
-
-  /* Clipping keeps the round ends and the label undistorted, unlike scaleX. */
-  .draw {
-    animation: draw 700ms var(--ease-out) backwards;
+  /* A new job is only a sliver tall, so its text sits above it. */
+  .job[data-current] .job-text {
+    position: absolute;
+    bottom: 14px;
   }
-
-  @media (min-width: 1024px) {
-    .screenshot {
-      transform: perspective(1200px) rotateY(-9deg) rotateX(3deg);
-      transition: transform 400ms var(--ease-out);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .screenshot:hover {
-        transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
-      }
-    }
+  .job[data-current] .job-slab::after {
+    bottom: calc(50% - 4px);
   }
-
-  /* Browsers without scroll timelines show the finished state. */
-  @supports (animation-timeline: view()) {
-    .draw-on-scroll {
-      animation: draw linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-    @media (min-width: 1024px) {
-      .swing {
-        animation: swing linear backwards;
-        animation-timeline: view();
-        animation-range: entry 0% cover 50%;
-      }
-    }
+  .year {
+    display: block;
+    left: 0;
+    width: 72px;
+    padding-top: 4px;
+    font-weight: 650;
+    border-top: 2px solid var(--pine);
+  }
+}
+@media (min-width: 640px) {
+  .timeline > .timeline-cord {
+    bottom: -7rem;
+  }
+}
+@media (min-width: 1024px) {
+  .threaded {
+    padding-left: 150px;
+  }
+  .knot {
+    left: 52px;
   }
 }
 
-@keyframes draw {
-  from {
-    clip-path: inset(-20px 100% -20px -20px round 42px);
+/* Project pages: headings beside plain reading, with wide breaks for the demo. */
+.story {
+  margin-top: 3.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+.story section > :not(h2) {
+  max-width: 66ch;
+}
+.story section + section {
+  margin-top: 3.5rem;
+}
+.story h2 {
+  font-size: 1.6rem;
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.story section > * + * {
+  margin-top: 1rem;
+}
+.story .pull {
+  max-width: 21ch;
+  margin-block: 4rem;
+  font-size: clamp(1.9rem, 5vw, 4rem);
+  font-stretch: 115%;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.story section > pre {
+  max-width: 42rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  tab-size: 4;
+  background: var(--raised);
+}
+.ping-demo {
+  display: grid;
+  gap: 2.5rem 5rem;
+  margin-top: 3.5rem;
+}
+.ping-checks {
+  display: grid;
+  gap: 1.75rem;
+  align-content: center;
+}
+.ping-verdict {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 750;
+  line-height: 1.15;
+}
+@media (min-width: 1024px) {
+  .story section {
+    display: grid;
+    grid-template-columns: 19rem 1fr;
+    column-gap: 3rem;
   }
-  to {
-    clip-path: inset(-20px -20px -20px -20px round 42px);
+  .story section > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .story section > h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .story section > h2 + * {
+    margin-top: 0;
+  }
+  .ping-demo {
+    grid-template-columns: 1.15fr 1fr;
   }
 }
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
+
+/* Counterseal's page: each cord covers the amounts that need a manager. */
+.reach + .reach {
+  margin-top: 1.25rem;
 }
-@keyframes swing {
-  from {
-    transform: perspective(1200px) translateY(40px) rotateY(-24deg) rotateX(10deg);
-  }
+.reach-line {
+  position: relative;
+  height: 44px;
+  margin-top: 0.4rem;
+  background: #bec8c4;
+  box-shadow: inset 4px 5px 8px rgb(20 32 29 / 0.24);
+}
+.reach-line > span {
+  position: absolute;
+}
+.reach-cord {
+  top: 16px;
+  right: 0;
+  height: 12px;
+  background: #d6322b;
+  border-block: 2px solid #6d1410;
+  box-shadow: 0 8px 0 rgb(20 32 29 / 0.13);
+}
+/* Filled: that amount is included. Hollow: it isn't. */
+.reach-end {
+  top: 11px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  background: var(--pine);
+  border: 5px solid var(--pine);
+  border-radius: 50%;
+}
+.reach-end[data-open] {
+  background: var(--ground);
+}
+.reach-gap {
+  inset-block: 6px;
+  border: 2px dashed var(--pine);
+}
+.reach-scale {
+  position: relative;
+  height: 1.75rem;
+  margin-top: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.reach-scale span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.reach-scale span:first-child {
+  transform: none;
+}
+
+/* F1's page: one bead per race on the same cord. */
+.season-demo {
+  margin-top: 3.5rem;
+}
+.season-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  font-size: 1.25rem;
+}
+.season-pick input {
+  flex: 1 1 14rem;
+  max-width: 26rem;
+  height: 44px;
+  accent-color: var(--pine);
+}
+.bead-row {
+  margin-top: 1.75rem;
+}
+.beads {
+  --cord: clamp(3px, 0.8vw, 8px);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding: 0 1.5%;
+}
+.beads::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - var(--cord) / 2) 0 auto;
+  height: var(--cord);
+  background: #d6322b;
+  outline: 1px solid #6d1410;
+  box-shadow: 0 calc(var(--cord) * 1.5) 0 rgb(20 32 29 / 0.13);
+}
+.bead {
+  position: relative;
+  width: clamp(12px, 2.7vw, 34px);
+  aspect-ratio: 1;
+  background: var(--pine);
+  border: clamp(2px, 0.4vw, 5px) solid var(--pine);
+  border-radius: 50%;
+}
+.bead[data-miss] {
+  background: var(--ground);
 }
