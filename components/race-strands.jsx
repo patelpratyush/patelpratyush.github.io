@@ -29,17 +29,11 @@ function fibres(landings, from) {
   );
 }
 
-// Seen from above, parked where the driver really finished.
+// The same car from above, parked where the driver really finished.
 function Car({ row }) {
   return (
-    <svg className="car" viewBox="0 0 100 40" style={{ transform: `translateY(${row * ROW}px)` }}>
-      <path d="M22 6V34M73 6V34" className="car-axle" />
-      <path d="M12 1h18v9H12zM12 30h18v9H12zM66 2h14v8H66zM66 30h14v8H66z" className="car-tyre" />
-      <path d="M2 8h7v24H2zM90 4h6v32h-6z" className="car-body" />
-      <path d="M9 17L28 11H52L62 16L92 18V22L62 24L52 29H28L9 23Z" className="car-body" />
-      <path d="M42 16H54L59 20L54 24H42Z" className="car-tyre" />
-      <circle cx="48" cy="20" r="3.5" className="car-body" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- already sized and compressed
+    <img className="car" src="/car/small.webp" alt="" width={416} height={192} style={{ transform: `translateY(${row * ROW}px)` }} />
   );
 }
 
