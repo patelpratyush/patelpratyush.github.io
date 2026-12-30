@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { RaceCar } from "./race-car";
 import { drivers, SIMS } from "@/data/f1-abu-dhabi";
 
 const ROW = 40;
@@ -53,7 +54,8 @@ export function RaceStrands() {
   return (
     <section>
       <div className="wrap pb-20 pt-10 sm:pb-28">
-        <div className="max-w-[46rem]">
+        <div className="with-car">
+          <div>
           <h3 className="project-title">F1 Insight Hub</h3>
           <p className="mt-4 max-w-[34ch] text-xl font-medium leading-snug sm:text-2xl">
             An F1 stats site that also tries to predict races.
@@ -61,8 +63,10 @@ export function RaceStrands() {
           <p className="mt-5 max-w-[62ch] leading-relaxed">
             This is my model’s prediction for the last race of 2026, in Abu Dhabi. Each strand is
             one simulated race. Pick a driver to see where they finished in {SIMS} of them. The
-            car is parked where they really finished.
+            small car is parked where they really finished.
           </p>
+          </div>
+          <RaceCar />
         </div>
 
         <div className="race">
