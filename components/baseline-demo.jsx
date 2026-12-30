@@ -33,7 +33,7 @@ export function BaselineDemo() {
           onChange={(e) => setIndex(Number(e.target.value))}
         />
       </label>
-      <p className="mt-3">Each bead is a race. Solid means that pick won it.</p>
+      <p className="mt-3">Each bead is a race. Solid means that pick won it. This is version 1.1.0.</p>
       <div aria-hidden="true">
         {PICKS.map(([name, key]) => (
           <div key={key} className="bead-row">

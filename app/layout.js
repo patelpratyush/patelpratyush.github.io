@@ -16,10 +16,16 @@ export const metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
+// Runs before anything is painted, so a saved choice of light never flashes dark.
+const SET_THEME = `document.documentElement.dataset.theme="dark";try{if(localStorage.theme==="light")document.documentElement.dataset.theme="light"}catch{}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={archivo.variable}>
-      <body>{children}</body>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: SET_THEME }} />
+        {children}
+      </body>
     </html>
   );
 }

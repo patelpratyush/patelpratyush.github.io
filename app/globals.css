@@ -4,14 +4,37 @@
 
 @layer base {
   :root {
+    /* Dark unless the visitor picks light. --pine is the ink, --shade the shadows. */
+    --ground: #1a2321;
+    --raised: #33413d;
+    --pine: #e3e9e6;
+    --slab: linear-gradient(115deg, #43534e, var(--raised) 45%, #2c3935);
+    --slab-edge: #283631;
+    --groove: #222d2a;
+    --glint: rgb(255 255 255 / 0.12);
+    --peg: #5d6d67;
+    --shade: 0 0 0;
+    --deep: 2;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  [data-theme="light"] {
     --ground: #c9d1ce;
     --raised: #dde3e0;
     --pine: #14201d;
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --slab: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
+    --slab-edge: #98a49f;
+    --groove: #bec8c4;
+    --glint: rgb(255 255 255 / 0.7);
+    --peg: #14201d;
+    --shade: 20 32 29;
+    --deep: 1;
   }
   html {
-    color-scheme: light;
+    color-scheme: dark;
     scroll-behavior: smooth;
+  }
+  html[data-theme="light"] {
+    color-scheme: light;
   }
   body {
     @apply font-sans antialiased;
@@ -82,14 +105,14 @@
   padding: 16px var(--end) 0 var(--side);
   transform: rotateX(var(--tilt));
   transform-style: preserve-3d;
-  background: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
-  box-shadow: 26px 34px 50px rgb(20 32 29 / 0.3);
+  background: var(--slab);
+  box-shadow: 26px 34px 50px rgb(var(--shade) / calc(0.3 * var(--deep)));
 }
 .tabletop-edge {
   position: absolute;
   inset: 100% 0 auto;
   height: 26px;
-  background: linear-gradient(#a9b4b0, #929e99);
+  background: var(--slab-edge);
   transform: rotateX(-90deg);
   transform-origin: top;
 }
@@ -110,10 +133,10 @@
   position: relative;
   width: 100%;
   height: var(--lane);
-  background: #bec8c4;
+  background: var(--groove);
   box-shadow:
-    inset 5px 6px 9px rgb(20 32 29 / 0.28),
-    inset -1px -1px 0 rgb(255 255 255 / 0.7);
+    inset 5px 6px 9px rgb(var(--shade) / calc(0.28 * var(--deep))),
+    inset -1px -1px 0 var(--glint);
 }
 .lane-name {
   position: absolute;
@@ -210,7 +233,7 @@
 }
 .block-shadow {
   inset: 0;
-  background: rgb(20 32 29 / 0.5);
+  background: rgb(var(--shade) / calc(0.5 * var(--deep)));
   filter: blur(7px);
   transform: translate3d(10px, 8px, 1px);
 }
@@ -255,6 +278,7 @@
 }
 
 .verdict {
+  position: relative; /* above the table's shadow */
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -267,7 +291,7 @@
 }
 .stage-button {
   padding: 0.85rem 1.4rem;
-  color: #fff;
+  color: var(--ground);
   font-weight: 650;
   background: var(--pine);
   transition: transform 140ms var(--ease-out);
@@ -344,10 +368,10 @@
   height: 272px;
   min-width: 0;
   padding: 0 20px;
-  background: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
+  background: var(--slab);
   box-shadow:
-    0 12px 0 #98a49f,
-    18px 34px 34px rgb(20 32 29 / 0.26);
+    0 12px 0 var(--slab-edge),
+    18px 34px 34px rgb(var(--shade) / calc(0.26 * var(--deep)));
 }
 .agent-name {
   height: 64px;
@@ -402,7 +426,7 @@ label.permission {
   stroke-width: 7.5px;
 }
 .strand-shadow {
-  stroke: rgb(20 32 29 / 0.14);
+  stroke: rgb(var(--shade) / calc(0.14 * var(--deep)));
   stroke-width: 8px;
   transform: translate(7px, 13px);
 }
@@ -481,7 +505,7 @@ label.permission {
   stroke-width: 0.7px;
 }
 .fray .fibre-shadow {
-  stroke: rgb(20 32 29 / 0.07);
+  stroke: rgb(var(--shade) / calc(0.07 * var(--deep)));
   stroke-width: 2px;
   transform: translate(5px, 9px);
 }
@@ -511,12 +535,12 @@ label.permission {
   left: 44px;
   width: 90px;
   height: 36px;
-  filter: drop-shadow(5px 7px 3px rgb(20 32 29 / 0.3));
+  filter: drop-shadow(5px 7px 3px rgb(var(--shade) / calc(0.3 * var(--deep))));
   transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
 }
 .fray .car path,
 .car circle {
-  stroke: var(--pine);
+  stroke: var(--peg);
   stroke-width: 1.5px;
   stroke-linejoin: round;
 }
@@ -524,7 +548,7 @@ label.permission {
   fill: #eef2f0;
 }
 .fray .car .car-tyre {
-  fill: var(--pine);
+  fill: var(--peg);
 }
 .fray .car .car-axle {
   stroke-width: 2px;
@@ -560,7 +584,7 @@ label.permission {
   stroke-linecap: round;
 }
 .cluster-shadow {
-  stroke: rgb(20 32 29 / 0.14);
+  stroke: rgb(var(--shade) / calc(0.14 * var(--deep)));
   stroke-width: 12px;
   transform: translate(9px, 16px);
 }
@@ -578,10 +602,10 @@ label.permission {
   min-width: 112px;
   padding: 14px 8px 16px;
   text-align: center;
-  background: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
+  background: var(--slab);
   box-shadow:
-    0 12px 0 #98a49f,
-    14px 28px 28px rgb(20 32 29 / 0.28);
+    0 12px 0 var(--slab-edge),
+    14px 28px 28px rgb(var(--shade) / calc(0.28 * var(--deep)));
   transform: translate(-50%, -50%);
 }
 .node-name {
@@ -591,16 +615,16 @@ label.permission {
 }
 /* A silent node sits lower and dashed, so it reads without colour. */
 .node[data-silent] {
-  background: #bec8c4;
+  background: var(--groove);
   outline: 2px dashed var(--pine);
   outline-offset: -7px;
-  box-shadow: 0 4px 0 #98a49f;
+  box-shadow: 0 4px 0 var(--slab-edge);
 }
 .cut-button {
   position: absolute;
   min-width: 60px;
   min-height: 44px;
-  color: #fff;
+  color: var(--ground);
   font-weight: 650;
   background: var(--pine);
   transform: translate(-50%, -50%);
@@ -631,7 +655,7 @@ label.permission {
   border: solid #6d1410;
   border-width: 0 2px;
   border-radius: 5px 5px 0 0;
-  box-shadow: 8px 0 0 rgb(20 32 29 / 0.13);
+  box-shadow: 8px 0 0 rgb(var(--shade) / calc(0.13 * var(--deep)));
 }
 /* The same cord carries on to the footer, so these line up with the timeline. */
 .timeline > .timeline-cord {
@@ -657,7 +681,7 @@ label.permission {
   stroke-linejoin: round;
 }
 .knot .knot-shadow {
-  stroke: rgb(20 32 29 / 0.13);
+  stroke: rgb(var(--shade) / calc(0.13 * var(--deep)));
   stroke-width: 10px;
   transform: translate(8px, 6px);
 }
@@ -685,10 +709,10 @@ label.permission {
   inset-block: 0;
   left: -60px;
   width: 44px;
-  background: linear-gradient(115deg, #e6ebe8, var(--raised) 45%, #d3dad7);
+  background: var(--slab);
   box-shadow:
-    0 6px 0 #98a49f,
-    9px 14px 16px rgb(20 32 29 / 0.26);
+    0 6px 0 var(--slab-edge),
+    9px 14px 16px rgb(var(--shade) / calc(0.26 * var(--deep)));
 }
 .job-slab::before,
 .job-slab::after {
@@ -859,8 +883,8 @@ label.permission {
   position: relative;
   height: 44px;
   margin-top: 0.4rem;
-  background: #bec8c4;
-  box-shadow: inset 4px 5px 8px rgb(20 32 29 / 0.24);
+  background: var(--groove);
+  box-shadow: inset 4px 5px 8px rgb(var(--shade) / calc(0.24 * var(--deep)));
 }
 .reach-line > span {
   position: absolute;
@@ -871,7 +895,7 @@ label.permission {
   height: 12px;
   background: #d6322b;
   border-block: 2px solid #6d1410;
-  box-shadow: 0 8px 0 rgb(20 32 29 / 0.13);
+  box-shadow: 0 8px 0 rgb(var(--shade) / calc(0.13 * var(--deep)));
 }
 /* Filled: that amount is included. Hollow: it isn't. */
 .reach-end {
@@ -939,7 +963,7 @@ label.permission {
   height: var(--cord);
   background: #d6322b;
   outline: 1px solid #6d1410;
-  box-shadow: 0 calc(var(--cord) * 1.5) 0 rgb(20 32 29 / 0.13);
+  box-shadow: 0 calc(var(--cord) * 1.5) 0 rgb(var(--shade) / calc(0.13 * var(--deep)));
 }
 .bead {
   position: relative;
@@ -951,4 +975,50 @@ label.permission {
 }
 .bead[data-miss] {
   background: var(--ground);
+}
+
+/* The F1 car: drag to turn it. */
+.race-car {
+  max-width: 34rem;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.race-car:active {
+  cursor: grabbing;
+}
+.race-car svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.race-car p {
+  text-align: center;
+}
+.race-car-shadow {
+  opacity: calc(0.26 * var(--deep));
+  filter: blur(7px);
+}
+.with-car {
+  display: grid;
+  gap: 1rem 3rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .with-car {
+    grid-template-columns: 1fr 1fr;
+  }
+  .race-car {
+    max-width: none;
+  }
+}
+
+/* Names the mode it switches to. Needs JavaScript, so it only shows with it. */
+.theme-toggle,
+[data-theme="light"] .to-light,
+[data-theme="dark"] .to-dark {
+  display: none;
+}
+[data-theme] .theme-toggle {
+  display: inline-block;
 }
